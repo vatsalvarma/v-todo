@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Todo | Futuristic UI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #05010f, #000);
+    min-height: 100vh;
+    color: #0ff;
+    overflow-x: hidden;
+}
+
+/* MOUSE GLOW */
+#cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,255,255,0.15), transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+/* CONTAINER */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 25px #00ffff55;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px cyan;
+}
+
+/* INPUT */
+.input-box {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid cyan;
+    color: cyan;
+    outline: none;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 18px;
+    background: cyan;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    box-shadow: 0 0 15px cyan;
+}
+
+/* TODO LIST */
+ul {
+    list-style: none;
+    margin-top: 25px;
+}
+
+li {
+    padding: 15px;
+    margin-bottom: 12px;
+    background: rgba(0,255,255,0.08);
+    border: 1px solid cyan;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* LIGHTNING HOVER */
+li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, cyan, transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+li:hover::before {
+    opacity: 0.6;
+    animation: lightning 0.7s linear;
+}
+
+@keyframes lightning {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+li:hover {
+    box-shadow: 0 0 20px cyan;
+}
+
+.done {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete {
+    background: transparent;
+    color: red;
+    border: 1px solid red;
+    padding: 5px 10px;
+}
+
+.delete:hover {
+    background: red;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursor-glow"></div>
+
+<div class="container">
+    <h1>⚡ NEON TODO ⚡</h1>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Add a new task...">
+        <button onclick="addTask()">ADD</button>
+    </div>
+
+    <ul id="taskList">
+        <li onclick="toggleDone(this)">🚀 Finish portfolio <button class="delete" onclick="removeTask(event,this)">X</button></li>
+        <li onclick="toggleDone(this)">🔥 Learn JavaScript <button class="delete" onclick="removeTask(event,this)">X</button></li>
+        <li onclick="toggleDone(this)">💻 Build projects <button class="delete" onclick="removeTask(event,this)">X</button></li>
+        <li onclick="toggleDone(this)">📚 Practice coding <button class="delete" onclick="removeTask(event,this)">X</button></li>
+        <li onclick="toggleDone(this)">🌌 Upload to GitHub <button class="delete" onclick="removeTask(event,this)">X</button></li>
+    </ul>
+</div>
+
+<script>
+// Mouse glow
+document.addEventListener("mousemove", e => {
+    const glow = document.getElementById("cursor-glow");
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+
+// Add task
+function addTask() {
+    let input = document.getElementById("taskInput");
+    if (input.value === "") return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `${input.value} <button class="delete" onclick="removeTask(event,this)">X</button>`;
+    li.onclick = () => toggleDone(li);
+
+    document.getElementById("taskList").appendChild(li);
+    input.value = "";
+}
+
+// Complete task
+function toggleDone(el) {
+    el.classList.toggle("done");
+}
+
+// Delete task
+function removeTask(e, el) {
+    e.stopPropagation();
+    el.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
